@@ -1,0 +1,527 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  text-decoration: none;
+  outline: none;
+  list-style: none;
+  text-transform: capitalize;
+  transition: all 0.2s all;
+}
+/*  *ROOT: CSSin hazızasında sabit değerler tutmaya yarayan sözde sınıf */
+:root {
+  --main-color: #d3ad7f;
+  --black-color: #13131a;
+  --bg-color: #010103;
+  --border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+body {
+  background-color: var(--bg-color);
+  color: white;
+  font-family: "Roboto", sans-serif;
+}
+html {
+  /* kayma olursa o kaymaları gizle */
+  overflow-x: hidden;
+  font-size: 10px;
+  /* sayfa içi elementler arası kaymayı yumuşatan komut */
+  scroll-behavior: smooth;
+}
+/* çıkan scrollbarın kapladığı alanı düzenle */
+html::-webkit-scrollbar {
+  width: 0.5rem;
+}
+/* scrollbarın arka planını görünmez yap */
+html::-webkit-scrollbar-track {
+  background: red;
+}
+/* scrollbarın tuttuğumuz kısmını düzenleriz */
+html::-webkit-scrollbar-thumb {
+  background: white;
+  border-radius: 5rem;
+}
+.btn {
+  display: inline-block;
+  padding: 0.9rem 3rem;
+  font-size: 1.7rem;
+  background-color: var(--main-color);
+  color: white;
+  cursor: pointer;
+}
+.btn:hover {
+  scale: 1.1;
+}
+
+/* ------ ^PROJECT */
+header {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 6%;
+  border-bottom: var(--border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+}
+header .logo img {
+  height: 6rem;
+  border-radius: 50%;
+}
+.icons {
+  display: none;
+}
+.navbar {
+  display: flex;
+  gap: 0.5rem;
+}
+.navbar a,
+.navbar-mobile a {
+  font-size: 1.9rem;
+  color: white;
+  gap: 1.7rem;
+}
+.navbar a:hover,
+.navbar-mobile a:hover {
+  color: var(--main-color);
+  background-position: var(--border);
+}
+/*  ^mobile  navbar özellikleri*/
+
+.navbar-mobile {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.894);
+  border-left: 3px solid white;
+  display: flex;
+  flex-direction: column;
+  width: 50vw;
+  gap: 2rem;
+  transition: 1s all;
+}
+.hidden {
+  transform: translateX(120%);
+  opacity: 0;
+}
+.navbar-mobile a {
+  font-size: 2rem;
+  padding: 1rem;
+}
+.navbar-mobile button {
+  position: absolute;
+  left: -5rem;
+  top: 1rem;
+
+  font-size: 3rem;
+  background-color: transparent;
+  color: white;
+  border: var(--border);
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+  height: 4rem;
+  width: 4rem;
+}
+.home {
+  min-height: 100vh;
+  background-image: url(./images/home.jpg);
+  background-size: cover;
+  /* yatayda ve dikeyde hizalarız */
+  background-position: center center;
+  display: flex;
+  align-items: center;
+  padding: 0 10vw;
+
+  position: relative;
+}
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+section {
+  padding: 2rem 7%;
+}
+.heading {
+  text-align: center;
+  font-size: 4rem;
+  text-transform: uppercase;
+  padding-bottom: 3.5rem;
+}
+.heading span {
+  color: var(--main-color);
+}
+.home .content {
+  max-width: 60rem;
+  position: relative;
+  z-index: 10;
+}
+.home .content h3 {
+  font-size: 6rem;
+  text-transform: uppercase;
+}
+.home .content p {
+  font-size: 1.6rem;
+  padding: 1rem 0;
+  line-height: 1.8;
+  font-weight: lighter;
+  color: aliceblue;
+}
+/* Home Bitiş About Başlangıç */
+.about .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+/* about satırının içindeki resim kapsayıcısı 
+Normalde 45rem genişliğinde başla (flex-basis),
+Ekran genişse biraz büyüyebil (flex-grow),
+Ekran daralırsa biraz küçülebil (flex-shrink).*/
+.about .row .image {
+  flex-shrink: 1;
+  flex-grow: 1;
+  flex-basis: 45rem;
+}
+/* resmin kendisi */
+.about .row .image img {
+  width: 100%;
+}
+.about .row .content {
+  flex-shrink: 1;
+  flex-grow: 1;
+  flex-basis: 45rem;
+  padding: 2rem;
+}
+.about .row .content h3 {
+  font-size: 3rem;
+}
+.about .row .content p {
+  font-size: 1.6rem;
+  padding: 1rem 0;
+  line-height: 1.8;
+}
+
+/*  *About bitiş Menü Başlangç */
+.menu .box-container {
+  display: grid;
+  /* ekstra mevcut alana göre eğer yeni bir sütunun sığabileceği kadar yer mevcutsa yeni sütun oluşturan ve eğer alan çok daralıyorsa sütun eksiltip boşta kalan alanı geriye kalan sütunları dağıtan komut */
+  grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+  /* auto-fit: kafana göre yerleştir
+    her biri en az 30rem genişliğinde olacak şekilde oluştur. Her 300 pikselde bir yeni sütun oluştur
+    1fr: eğer 300 pikselden fazla alan kalırsa o alanı eşit şekilde paylaştır.
+   */
+}
+.menu .box-container .box {
+  border: var(--border);
+  padding: 5rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.menu .box-container .box h3 {
+  font-size: 2rem;
+  padding: 1rem 0;
+}
+.menu .box-container .box .price {
+  font-size: 2.5rem;
+  padding: 1rem 0;
+}
+.menu .box-container .box .price span {
+  font-size: 1.5rem;
+  font-weight: lighter;
+  text-decoration: line-through;
+}
+.menu .box-container .box img {
+  height: 10rem;
+  width: 10rem;
+  border-radius: 50%;
+}
+.menu .box-container .box:hover {
+  background-color: white;
+  color: black;
+  cursor: pointer;
+}
+
+/* *Menü bitiş Pruducts Başlangıç  */
+.products .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+  gap: 1.5rem;
+}
+.products .box-container .product-box {
+  border: var(--border);
+  padding: 2rem;
+  text-align: center;
+}
+.products .box-container .product-box .image {
+  padding: 2.5rem 0;
+}
+.products .box-container .product-box .image img {
+  height: 25rem;
+  width: 25rem;
+}
+.products .box-container .product-box .content h3 {
+  font-size: 2.5rem;
+}
+.products .box-container .product-box .content .stars {
+  padding: 1.5rem;
+}
+.products .box-container .product-box .content .stars i {
+  font-size: 1.7rem;
+  color: var(--main-color);
+}
+.products .box-container .product-box .content .price {
+  font-size: 2.5rem;
+  padding: 1rem 0;
+}
+.products .box-container .product-box .content .price span {
+  font-size: 1.5rem;
+  text-decoration: line-through;
+  font-weight: lighter;
+}
+/* *Contact başlangıç */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+}
+.contact-heading {
+  padding-top: 3rem;
+}
+.contact .map {
+  flex-shrink: 1;
+  flex-grow: 1;
+  flex-basis: 45rem;
+  height: 70vh;
+}
+
+.contact form {
+  flex-shrink: 1;
+  flex-grow: 1;
+  flex-basis: 45rem;
+  padding: 5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background-color: var(--black-color);
+}
+.contact form h1 {
+  text-transform: uppercase;
+  font-size: 3.5rem;
+}
+.contact form .input-box {
+  display: flex;
+  align-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding-left: 2rem;
+  gap: 2rem;
+  height: 5rem;
+}
+.contact form .input-box i {
+  font-size: 2rem;
+}
+.contact form .input-box input {
+  height: 100%;
+  flex: 1;
+  background-color: transparent;
+  color: white;
+}
+.contact form .input-box input::placeholder {
+  color: white;
+}
+.contact .btn-container {
+  text-align: center;
+}
+.contact .btn-container .btn {
+  width: 200px;
+}
+.contact .btn-container .btn:hover {
+  scale: 0.9;
+}
+
+/* *Products bitiş Reviews başlangıç */
+.reviews .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+  gap: 1.5rem;
+}
+.reviews .box-container .review-box {
+  border: var(--border);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.reviews .box-container .review-box img {
+  height: 7rem;
+  width: 7rem;
+  border-radius: 50%;
+}
+.reviews .box-container .review-box p {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: #ccc;
+  padding: 2rem 0;
+}
+.reviews .box-container .review-box h3 {
+  font-size: 2rem;
+  padding: 1rem 0;
+}
+.reviews .box-container .review-box .stars i {
+  font-size: 1.7rem;
+  color: var(--main-color);
+}
+
+/*  BLOG */
+.blogs .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+  gap: 1.5rem;
+}
+.blogs .box-container .blog-box {
+  border: var(--border);
+}
+.blogs .box-container .blog-box .image {
+  height: 25rem;
+  width: 100%;
+  overflow: hidden;
+}
+
+.blogs .box-container .blog-box .image img {
+  height: 100%;
+  width: 100%;
+  /* kapsayıcıya bir şekilde sığ */
+  object-fit: cover;
+  transition: all 0.3s;
+}
+.blogs .box-container .blog-box:hover .image img {
+  cursor: pointer;
+  scale: 1.2;
+}
+.blogs .box-container .blog-box .content {
+  padding: 2rem;
+}
+.blogs .box-container .blog-box .content a {
+  font-size: 2.5rem;
+  color: white;
+  line-height: 2rem;
+}
+.blogs .box-container .blog-box .content a:hover {
+  color: var(--main-color);
+}
+.blogs .box-container .blog-box .content span {
+  color: var(--main-color);
+  /* blok dedik diğer elementlerle yanyana gelmesin diye */
+  display: block;
+  padding-top: 1rem 0;
+  font-size: 1.4rem;
+}
+.blogs .box-container .blog-box .content p {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: #ccc;
+  padding: 1rem 0;
+}
+/* *Footer başlangıç */
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 0;
+  gap: 2rem;
+  background-color: var(--black-color);
+}
+footer .iconss {
+  font-size: 2.5rem;
+  display: flex;
+  gap: 1rem;
+}
+footer .iconss i {
+  border: var(--border);
+  width: 5rem;
+  height: 5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+footer .iconss i:hover {
+  background-color: var(--main-color);
+  color: black;
+}
+footer .links {
+  display: flex;
+  font-size: 2.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 80%;
+}
+footer .links a {
+  padding: 1rem 2rem;
+  border: var(--border);
+  color: white;
+}
+footer .links a:hover {
+  background-color: var(--main-color);
+}
+footer p {
+  font-size: 2rem;
+  font-weight: lighter;
+  padding: 1.5rem;
+}
+footer p span {
+  color: var(--main-color);
+}
+/* *RESPONSIVE DESIGN */
+/* mobil cihazlarda düzgün görünüm */
+@media (max-width: 800px) {
+  header {
+    padding: 1.5rem 2rem;
+  }
+
+  header .navbar {
+    display: none;
+  }
+  header .navbar.active {
+    left: 0;
+  }
+  header .navbar a {
+    margin: 2rem 0;
+    font-size: 2rem;
+  }
+  .icons {
+    display: flex;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+  }
+  .home {
+    background-position: left;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .home .content h3 {
+    font-size: 4.5rem;
+  }
+  .home .content p {
+    font-weight: 300;
+  }
+  section {
+    padding: 2rem;
+  }
+  .about .row .content h3 {
+    font-size: 2.5rem;
+  }
+  .about .row .content p {
+    font-size: 1.4rem;
+  }
+}
